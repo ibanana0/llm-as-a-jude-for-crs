@@ -87,10 +87,12 @@ exp/response/{session_id}/{model_name}.txt
 
 ## 2. Run the conversational LLM-as-a-Judge (Turn-Taking Key Rotation & Rate Limits-Free)
 
-Set single or multiple Gemini API keys. The client automatically **takes turns from one key to the next after every judge generated**, enforces post-judge delay (default 4.0s) to keep RPM and TPM well within limits, and sets a 60s cooldown if any key ever hits a 429/resource exhausted error:
+Supports **up to 6 Gemini API keys** (or more). The client automatically **takes turns from one key to the next after every judge generated**, enforces post-judge delay (default 4.0s) to keep RPM and TPM well within limits, and sets a 60s cooldown if any key ever hits a 429/resource exhausted error.
+
+Set keys via environment variable (comma-separated) or individual numbered secrets in Colab (`GEMINI_API_KEY_1` … `GEMINI_API_KEY_6`):
 
 ```bash
-export GEMINI_API_KEYS="your_key_1,your_key_2,your_key_3"
+export GEMINI_API_KEYS="your_key_1,your_key_2,your_key_3,your_key_4,your_key_5,your_key_6"
 ```
 
 Run the judge evaluation (configurable delay with `--delay`):
