@@ -1,0 +1,1 @@
+track_id: 2b4d6d7a-3a6b-4e94-b9e3-2d2f1d6e0d2a, track_name: Lady Marmalade, artist_name: Labelle, album_name: Lady Marmalade, release_date: 1974-09-29, tag_list: disco, funk, 70s, female vocalists, R&B/Soul, funky, dance

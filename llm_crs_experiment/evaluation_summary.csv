@@ -1,0 +1,5 @@
+model_name,session_count,avg_personalization_score,avg_explanation_score
+google-gemma-4-E2B-it,20,3.45,3.3
+google-gemma-4-E4B-it,20,4.1,3.95
+meta-llama-Llama-3.2-1B-Instruct,20,2.35,2.2
+meta-llama-Llama-3.2-3B-Instruct,20,3.45,2.85
