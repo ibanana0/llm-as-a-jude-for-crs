@@ -3,8 +3,14 @@
 import streamlit as st
 
 from errors.dispatch_judge_error import dispatch_judge_error
-from utils.generate_crs_response import CRS_MODELS, generate_crs_response, resolve_hf_token
+from utils.generate_crs_response import (
+    CRS_MODELS,
+    generate_crs_response,
+    get_local_inference_status,
+    resolve_hf_token,
+)
 from utils.load_experiment_responses import load_experiment_responses
+from utils.run_infer_script import run_infer_script
 
 
 def render_system_response_input(
@@ -23,12 +29,13 @@ def render_system_response_input(
     if mode == "Hasil Eksperimen":
         exp_responses = load_experiment_responses(session_id)
         if not exp_responses:
-            st.warning("Belum ada respons pre-generated di `llm_crs_experiment/response/`.")
+            st.warning("Belum ada respons pre-generated di `exp/response/` atau `llm_crs_experiment/response/`.")
         else:
             selected_model = st.selectbox("Pilih Model", options=list(exp_responses.keys()))
             st.session_state["active_system_response"] = exp_responses[selected_model]
 
     elif mode == "Generate Live (HF)":
+        st.caption(f"Backend inferensi aktif: {get_local_inference_status()}")
         col_m, col_btn = st.columns([3, 1])
         with col_m:
             model_name = st.selectbox("Model CRS", options=CRS_MODELS)
@@ -46,6 +53,25 @@ def render_system_response_input(
                             hf_token=token,
                         )
                     st.session_state["active_system_response"] = generated
+                except Exception as exc:
+                    dispatch_judge_error(exc)
+
+        with st.expander("Batch Inference Colab (`scripts/infer.sh`)"):
+            st.caption(
+                "Menjalankan `bash scripts/infer.sh` untuk semua 4 model (`Llama-1B`, `Llama-3B`, "
+                "`Gemma-2B`, `Gemma-4B-4bit`) dan menyimpan output ke `exp/response/`."
+            )
+            if st.button("Jalankan scripts/infer.sh", use_container_width=True):
+                log_box = st.empty()
+                try:
+                    token = resolve_hf_token(st.session_state.get("hf_token_field", ""))
+                    with st.spinner("Menjalankan batch inference (`scripts/infer.sh`)..."):
+                        _, full_log = run_infer_script(
+                            hf_token=token,
+                            on_output=lambda chunk: log_box.code(chunk, language="bash"),
+                        )
+                    st.success("Batch inference selesai! Hasil tersimpan di `exp/response/` dan siap dipilih di mode Hasil Eksperimen.")
+                    log_box.code(full_log, language="bash")
                 except Exception as exc:
                     dispatch_judge_error(exc)
 

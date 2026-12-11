@@ -28,8 +28,11 @@ def dispatch_judge_error(exc: Exception) -> None:
             "payment required",
             "gated",
             "hf_token",
+            "hf token",
+            "invalid user token",
+            "unauthorized",
         )
-    ):
+    ) or (any(code in msg for code in ("401", "403")) and "dataset" not in msg):
         handle_hf_error(exc)
     elif re.search(r"\b(429|quota|rate[ _-]?limit|resource_exhausted)\b", msg):
         handle_api_limit_error(exc)

@@ -4,7 +4,7 @@ import os
 import streamlit as st
 
 from errors.dispatch_judge_error import dispatch_judge_error
-from utils.generate_crs_response import login_hf, resolve_hf_token
+from utils.generate_crs_response import get_local_inference_status, login_hf, resolve_hf_token
 
 
 def render_api_key_sidebar() -> tuple[list[str], str]:
@@ -65,6 +65,7 @@ def render_api_key_sidebar() -> tuple[list[str], str]:
         status_parts.append(f"Gemini Keys: {len(st.session_state.api_keys)}")
     if detected_hf:
         status_parts.append("HF Token: Ready")
+    status_parts.append(f"Inference: {get_local_inference_status()}")
     if status_parts:
         st.caption(" | ".join(status_parts))
 

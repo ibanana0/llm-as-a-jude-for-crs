@@ -12,7 +12,9 @@ def render_dashboard_view() -> None:
     """Visualize aggregate Personalization & Explanation scores."""
     st.subheader("Summary Dashboard")
 
-    default_csv = Path(__file__).resolve().parents[2] / "llm_crs_experiment" / "evaluation_summary.csv"
+    exp_csv = Path(__file__).resolve().parents[2] / "exp" / "evaluation_summary.csv"
+    bundled_csv = Path(__file__).resolve().parents[2] / "llm_crs_experiment" / "evaluation_summary.csv"
+    default_csv = exp_csv if exp_csv.exists() else bundled_csv
     uploaded = st.file_uploader("Upload Summary (.csv / .json)", type=["csv", "json"], key="dashboard_uploader")
 
     try:
